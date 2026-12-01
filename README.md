@@ -43,12 +43,11 @@ java -cp target/classes at.technikum.evcharging.Main
 
 Alternativ `Main.main()` oder `RunCucumberTest` direkt in IntelliJ starten.
 Der erste Maven-Aufruf benoetigt Internet fuer Maven und die Abhaengigkeiten.
-Das mitgelieferte `example.feature` prueft nur die Cucumber-Einrichtung;
-es deckt noch keine fachliche Anforderung ab.
+RunCucumberTest fuehrt die 13 fachlichen Akzeptanzszenarien aus.
 
 ## Struktur
 
-- `src/main/java/at/technikum/evcharging`: Main-Klasse und kuenftige Business-Objekte/Manager
+- `src/main/java/at/technikum/evcharging`: Main-Klasse, Business-Objekte und Manager
 - `src/test/java/at/technikum/evcharging`: Cucumber-Runner und Step Definitions
 - `src/test/resources/at/technikum/evcharging`: Gherkin-Feature-Dateien
 
@@ -60,10 +59,19 @@ es deckt noch keine fachliche Anforderung ab.
   Anwendung ausfuehrbar sein.
 - Business-Objekte werden nur im Hauptspeicher gehalten. Kein permanenter
   Speicher, Login oder Security-Modul erforderlich.
-- In MVP Part 1 folgen zehn Locations, ein bis fuenf Charging Points pro Location
-  und zehn Customer mit Create, Read und `toString()`.
 - Der Repository-Owner laedt Teammitglieder unter **Settings > Collaborators** ein.
   Private Repositories koennen erst nach Annahme der Einladung geklont werden.
 
-Das Domain Model und die fachlichen Features werden als naechste Arbeitsschritte
-gemeinsam erarbeitet.
+## Acceptance criteria
+
+Feature files are in `src/test/resources/at/technikum/evcharging`. Epic and user story tags refer to the Group 2 requirements. Each scenario starts with its own in-memory network or customer registry.
+
+| Epic | Story map step task | Feature file | Scenarios |
+| --- | --- | --- | ---: |
+| EP-O01 | Manage Charging Stations | `manage_charging_stations.feature` | 3 |
+| EP-O02 | Manage Chargers | `manage_chargers.feature` | 2 |
+| EP-O04 | Monitor Charging Network | `monitor_network.feature` | 2 |
+| EP-C01 | Register Account | `register_account.feature` | 3 |
+| EP-C02 | View Charging Stations | `find_chargers.feature` | 3 |
+
+The directory scenario lists ten stations with two to five chargers each (33 chargers in total). Registration examples contain five fictional customers. Managers assign IDs and store their objects in memory for the duration of a run. Newly commissioned chargers are available by default. Existing installations can be represented with their recorded status. Registration requires names and a unique email address (case-insensitive) and creates a separate prepaid account with EUR 0.00.
